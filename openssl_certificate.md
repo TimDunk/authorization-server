@@ -64,7 +64,7 @@ DNS.1=auth-server
 DNS.2=localhost
 IP.1=127.0.0.1
 IP.2=192.168.1.74
-IP.3=192.168.137.30
+IP.3=192.168.137.1
 ```
 
 Replace `192.168.1.74` with your computer's actual LAN IP.

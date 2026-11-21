@@ -69,7 +69,9 @@ public class DefaultSecurityConfig {
     @Order(1)
     SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
         OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = new OAuth2AuthorizationServerConfigurer();
-
+        authorizationServerConfigurer.oidc(oidc ->
+                oidc.logoutEndpoint(Customizer.withDefaults())
+        );
         http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher())
                 .with(authorizationServerConfigurer, authorizationServer ->
                         authorizationServer.oidc(Customizer.withDefaults()) // Enable OpenID Connect 1.0
@@ -183,6 +185,7 @@ public class DefaultSecurityConfig {
                     .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
                     // Custom redirect URI scheme for your Android app
                     .redirectUri("oauth://com.lucas.medilog/oauth2redirect")
+                    .postLogoutRedirectUri("oauth://com.lucas.medilog/logout")
                     .scope(OidcScopes.OPENID)
                     .scope(OidcScopes.PROFILE)
                     .scope("medication.read")

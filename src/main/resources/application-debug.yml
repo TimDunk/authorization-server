@@ -1,0 +1,6 @@
+spring:
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: https://192.168.1.74:9000
+
