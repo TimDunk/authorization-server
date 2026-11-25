@@ -1,4 +1,4 @@
-Yes. Your separate Spring Boot Resource Server project needs its own `JwtDecoder`, but it does not need its own RSA key pair.
+Your separate Spring Boot Resource Server project needs its own `JwtDecoder`, but it does not need its own RSA key pair.
 
 The key principle is:
 
@@ -7,32 +7,28 @@ The key principle is:
 - Both projects do not need to share the private key.
 
 ## 1. How the two projects work together
-
-Authorization Server
-
-RSA Private Key
-
+### Authorization Server
+#### RSA Private Key
 Keep secret
 
-Signs access tokens using JwtEncoder
+>Signs access tokens using JwtEncoder
 
-JWK Set endpoint
+#### JWK Set endpoint
 
-Publishes the RSA public key, not the private key
+>Publishes the RSA public key, not the private key
 
-Resource Server retrieves the public key
+>Resource Server retrieves the public key
 
-Resource Server
+### Resource Server
 
 JwtDecoder
 
 Public key
-
-Verifies the JWT signature and validates claims
+>Verifies the JWT signature and validates claims
 
 API endpoint
 
-Accepts requests carrying a valid Bearer access token
+>Accepts requests carrying a valid Bearer access token
 
 ## 2. Configure the Resource Server
 
@@ -124,7 +120,7 @@ Looking at the access token you shared earlier:
 ```
 {
   "sub": "sarah1",
-  "aud": "articles-client",
+  "aud": "medilog-client",
   "iss": "http://auth-server:9000"
 }
 ```
@@ -132,7 +128,7 @@ Looking at the access token you shared earlier:
 Notice that:
 
 ```
-aud = articles-client
+aud = medilog-client
 ```
 
 This identifies the intended audience of the token. It is currently your OAuth client ID, not necessarily your Resource Server.
