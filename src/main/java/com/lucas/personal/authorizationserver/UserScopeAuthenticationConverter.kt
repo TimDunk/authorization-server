@@ -10,7 +10,7 @@ import org.springframework.security.oauth2.server.authorization.web.authenticati
 import org.springframework.security.web.authentication.AuthenticationConverter
 import java.util.stream.Collectors
 
-
+//This is Kotlin class
 class UserScopeAuthenticationConverter : AuthenticationConverter {
     private val delegate: AuthenticationConverter = OAuth2AuthorizationCodeRequestAuthenticationConverter()
 
@@ -27,6 +27,7 @@ class UserScopeAuthenticationConverter : AuthenticationConverter {
             return authentication
         }
 
+        //get the authorities from the database
         val authorities: MutableSet<String?> = user.getAuthorities().stream()
             .map({ obj: GrantedAuthority? -> obj!!.getAuthority() })
             .collect(Collectors.toSet())
@@ -36,7 +37,7 @@ class UserScopeAuthenticationConverter : AuthenticationConverter {
                 "openid" == scope
                         || authorities.contains(scope)
             }
-            .collect(Collectors.toSet())
+            .collect(Collectors.toSet()) //only collect the scopes that are also define in the authorities table
 
         return OAuth2AuthorizationCodeRequestAuthenticationToken(
             authentication.getAuthorizationUri(),

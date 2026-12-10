@@ -70,7 +70,7 @@ public class DefaultSecurityConfig {
     SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http) throws Exception {
         OAuth2AuthorizationServerConfigurer authorizationServerConfigurer = new OAuth2AuthorizationServerConfigurer();
         authorizationServerConfigurer.oidc(oidc ->
-                oidc.logoutEndpoint(Customizer.withDefaults())
+                oidc.logoutEndpoint(Customizer.withDefaults()) //use the default logout endpoints
         );
         http.securityMatcher(authorizationServerConfigurer.getEndpointsMatcher())
                 .with(authorizationServerConfigurer, authorizationServer ->
@@ -81,14 +81,14 @@ public class DefaultSecurityConfig {
                                                 configureAuthorizationValidator()
                                         );*/
                                         endpointConfigurer.authorizationRequestConverter(
-                                                new UserScopeAuthenticationConverter()
+                                                new UserScopeAuthenticationConverter() //handle the scopes
                                         );
                                     }
 
                             )
                 )
                 .authorizeHttpRequests( authorize ->
-                            authorize.anyRequest().authenticated()
+                            authorize.anyRequest().authenticated()  //any requests need to be authenticated
                         )
                 .csrf(AbstractHttpConfigurer::disable)
                 .exceptionHandling( exceptions ->
@@ -134,7 +134,7 @@ public class DefaultSecurityConfig {
                 continue;
             }
 
-            if (!userAuthorities.contains(scope)) {
+            if (!userAuthorities.contains(scope)) { //if the scope is not in the authorities table
                 throw new OAuth2AuthorizationCodeRequestAuthenticationException(
                         new OAuth2Error(
                                 OAuth2ErrorCodes.INVALID_SCOPE,
@@ -154,7 +154,7 @@ public class DefaultSecurityConfig {
     public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception{
         http.authorizeHttpRequests(authorize->
                 authorize.anyRequest().authenticated())
-                .formLogin(Customizer.withDefaults());
+                .formLogin(Customizer.withDefaults()); //ask user to log in with a form
         return http.build();
     }
 
@@ -165,7 +165,7 @@ public class DefaultSecurityConfig {
 
     @Bean
     public UserDetailsManager userDetailsManager(DataSource dataSource) {
-        return new JdbcUserDetailsManager(dataSource);
+        return new JdbcUserDetailsManager(dataSource); //this will use the default database config
     }
 
     @Bean
@@ -250,7 +250,7 @@ public class DefaultSecurityConfig {
     }
 
     @Bean
-    public JWKSource<SecurityContext> jwkSource() {
+    public JWKSource<SecurityContext> jwkSource() { //for generating JWT, every time the program is started, a new key pair is generated,so the old JWT could not be decoded with the new key pair
         KeyPair keyPair = generateRsaKey();
         RSAPublicKey publicKey = (RSAPublicKey) keyPair.getPublic();
         RSAPrivateKey privateKey = (RSAPrivateKey) keyPair.getPrivate();
@@ -309,7 +309,7 @@ public class DefaultSecurityConfig {
     }
 
     @Bean
-    public JwtEncoder jwtEncoder(
+    public JwtEncoder jwtEncoder( //generate a JWT
             JWKSource<SecurityContext> jwkSource) {
         return new NimbusJwtEncoder(jwkSource);
     }
